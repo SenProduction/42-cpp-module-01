@@ -12,9 +12,14 @@ private:
 
 public:
     Zombie();
+    Zombie(std::string name);
+    ~Zombie();
     void announce(void);
     std::string getName() const;
-    void setName(std::string name);
+    void setName(const std::string &name);
 };
+
+Zombie *newZombie(std::string name);
+void randomChump(std::string name);
 
 #endif

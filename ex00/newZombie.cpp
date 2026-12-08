@@ -1,5 +1,6 @@
 #include "Zombie.hpp"
 
 Zombie* newZombie( std::string name ) {
-    Zombie *new_zombie = 
+    Zombie *zombie = new Zombie(name);
+    return (zombie);
 }
