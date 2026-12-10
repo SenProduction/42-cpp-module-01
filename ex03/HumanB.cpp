@@ -1,7 +1,5 @@
 #include "HumanB.hpp"
 
-HumanB::HumanB() : name("") {}
-
 HumanB::HumanB(const std::string &name) : name(name) {}
 
 HumanB::~HumanB() {}
@@ -14,7 +12,7 @@ void HumanB::setName(const std::string& name) {
     this->name = name;
 }
 
-void HumanB::setWeapon(Weapon &weapon) {
+void HumanB::setWeapon(Weapon& weapon) {
     this->weapon = &weapon;
 }
 

@@ -7,10 +7,9 @@
 class HumanA {
 private:
     std::string name;
-    Weapon* weapon;
+    Weapon& weapon;
 public:
-    HumanA();
-    HumanA(const std::string& name, Weapon& weapon);
+    HumanA(const std::string& name, Weapon &weapon);
     ~HumanA();
     const std::string& getName() const;
     void setName(const std::string& name);

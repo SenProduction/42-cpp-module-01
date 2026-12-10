@@ -1,10 +1,6 @@
 #include "HumanA.hpp"
 
-HumanA::HumanA() : name("") {}
-
-HumanA::HumanA(const std::string& name, Weapon &weapon) : name(name) {
-    this->weapon = &weapon;
-}
+HumanA::HumanA(const std::string& name, Weapon& weapon) : name(name), weapon(weapon) {}
 
 HumanA::~HumanA() {}
 
@@ -17,6 +13,6 @@ void HumanA::setName(const std::string& name) {
 }
 
 void HumanA::attack() {
-    std::cout << name << " attacks with their " << weapon->getType() << std::endl;
+    std::cout << name << " attacks with their " << weapon.getType() << std::endl;
 }
 
