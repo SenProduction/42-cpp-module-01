@@ -14,6 +14,8 @@ private:
     void error(void);
 
 public:
+    Harl();
+    ~Harl();
     void complain(std::string level);
 };
 
