@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <iterator>
+#include <sstream>
 
 int main(int argc, char **av) {
     
@@ -27,23 +28,28 @@ int main(int argc, char **av) {
 
     std::string matcher = inputParam.getMatcher();
     std::string replacer = inputParam.getReplacer();
-    std::string window;
-    char ch;
+    
+    std::stringstream buffer;
 
-    while (inFile.get(ch)) {
-        window += ch;
-
-        if (window.size() == matcher.size()) {
-            if (window == matcher) {
-                outFile << replacer;
-                window.clear();
-            } else {
-                outFile.put(window[0]);
-                window.erase(0, 1);
-            }
-        }
+    if (inFile.peek() != std::ifstream::traits_type::eof()) {
+        buffer << inFile.rdbuf();
     }
+
+    std::string content = buffer.str();
+
+    std::string::size_type pos = 0;
+
+    while ((pos = content.find(matcher, pos)) != std::string::npos) {
+        content.erase(pos, matcher.length());
+        content.insert(pos, replacer);
+        pos += replacer.length();
+    }
+
+    outFile << content;
+
     inFile.close();
-    outFile << window;
+    outFile.close();
+
+
     return (0);
 }
